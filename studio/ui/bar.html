@@ -1,0 +1,8 @@
+<header class="sbar"><a href="/studio/" class="word"><i></i>Attendly <em>Studio</em></a>
+{% if user.is_authenticated %}
+<nav><a href="/studio/">Афиша</a>{% for m in shortcuts %}<a href="{{ m.admin_url }}">{{ m.name }}</a>{% endfor %}{% if user.is_staff %}<a href="/studio/table/">Таблицы</a>{% endif %}<a href="/studio/portal/">Портал</a></nav>
+<button type="button" id="sections">Меню <span>⌘ K</span></button>
+<dialog id="launcher"><div class="line"><strong>Все разделы</strong><button type="button" aria-label="Закрыть" id="dismiss">✕</button></div><input id="locate" type="search" placeholder="Найти раздел" aria-label="Найти раздел">
+<div class="dest"><a href="/studio/">Афиша</a><a href="/studio/portal/">Портал</a>{% if user.is_staff %}<a href="/studio/table/">Таблицы</a>{% endif %}</div>
+{% for g in sections %}<section><h3>{{ g.name }}</h3><div class="dest">{% for m in g.models %}{% if m.admin_url %}<a href="{{ m.admin_url }}">{{ m.name }}</a>{% endif %}{% endfor %}</div></section>{% endfor %}
+<div class="line"><span>{% firstof user.get_short_name user.get_username %}</span>{% if user.is_staff and user.has_usable_password %}<a href="{% url 'admin:password_change' %}">Сменить пароль</a>{% endif %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Выйти</button></form></div></dialog>{% endif %}</header>

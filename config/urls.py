@@ -27,3 +27,8 @@ if settings.DEBUG:
 
 if settings.DEBUG:
     urlpatterns += static(settings.STATIC_ROOT, document_root=settings.STATIC_ROOT)
+
+if settings.STUDIO_ENABLED:
+    from studio.urls import routes as studio_routes
+
+    urlpatterns.append(path("studio/", include((studio_routes, "studio"))))

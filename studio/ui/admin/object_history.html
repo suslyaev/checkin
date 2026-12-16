@@ -1,0 +1,53 @@
+{% extends "admin/object_history.html" %}
+{% load static %}
+{% load admin_urls %}
+{% block bodyclass %}{{ block.super }} studio-history{% endblock %}
+{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'studio/history.css' %}">{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block content_subtitle %}{% endblock %}
+{% block content %}
+{% url opts|admin_urlname:'change' object.pk|admin_urlquote as edit_url %}
+{% url opts|admin_urlname:'changelist' as list_url %}
+<div id="content-main">
+  <nav class="log-path" aria-label="Навигация по разделу">
+    <a href="{% add_preserved_filters list_url %}">{{ module_name|capfirst }}</a>
+    <span aria-hidden="true">/</span>
+    <a href="{% add_preserved_filters edit_url %}">{{ object }}</a>
+  </nav>
+  <div class="log-heading">
+    <h1>История изменений</h1>
+    <a href="{% add_preserved_filters edit_url %}">← К записи</a>
+  </div>
+  <section id="change-history" aria-label="Журнал изменений">
+  {% if action_list %}
+    <table aria-label="История изменений записи">
+      <thead><tr><th scope="col">Дата и время</th><th scope="col">Пользователь</th><th scope="col">Изменение</th></tr></thead>
+      <tbody>
+        {% for action in action_list %}
+        <tr>
+          <th scope="row"><time datetime="{{ action.action_time|date:'c' }}">{{ action.action_time|date:"d.m.Y" }} <span>{{ action.action_time|date:"H:i" }}</span></time></th>
+          <td class="log-user">{% if action.user.get_full_name or action.user.last_name or action.user.first_name %}<strong>{% if action.user.get_full_name %}{{ action.user.get_full_name }}{% else %}{{ action.user.last_name|default:"" }} {{ action.user.first_name|default:"" }}{% endif %}</strong>{% endif %}<span>{{ action.user.get_username }}</span></td>
+          <td class="log-copy">{{ action.get_change_message|default:"—" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="log-footer">
+      <span>Записей: {{ action_list.paginator.count }}</span>
+      {% if pagination_required %}
+      <nav aria-label="Страницы истории">
+        {% for i in page_range %}
+          {% if i == action_list.paginator.ELLIPSIS %}{{ i }}
+          {% elif i == action_list.number %}<span aria-current="page">{{ i }}</span>
+          {% else %}<a href="?{{ page_var }}={{ i }}">{{ i }}</a>{% endif %}
+        {% endfor %}
+      </nav>
+      {% endif %}
+    </div>
+  {% else %}
+    <p class="log-empty">Для этой записи в админке пока нет истории изменений.</p>
+  {% endif %}
+  </section>
+</div>
+{% endblock %}

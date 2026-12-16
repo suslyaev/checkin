@@ -1,0 +1,29 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'studio/guests.css' %}?v=2"><script defer src="{% static 'studio/guests.js' %}?v=2"></script>{% endblock %}
+{% block bodyclass %}{{ block.super }} guest-page{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block content %}
+<main id="roster" data-change="{{ perms.event.change_action|yesno:'1,0' }}" data-contact="{{ perms.event.change_contact|yesno:'1,0' }}" data-delete="{{ perms.event.delete_action|yesno:'1,0' }}" data-source="{% url 'admin:event_guests_data' event.pk %}" data-save="{% url 'studio_guest_edit' event.pk %}" data-base="{% url 'admin:event_moduleinstance_change' event.pk %}" data-event="{{ event.pk }}">
+<a class="back-event" href="{% url 'admin:event_moduleinstance_change' event.pk %}">← {{ event.name }}</a>
+<div class="g-line"><h1>Список гостей</h1><div class="g-actions"><button id="refresh">Обновить</button><button id="csv">Скачать CSV</button>{% if perms.event.add_action %}<button class="primary" id="new">＋ Добавить гостя</button>{% endif %}</div></div>
+<nav id="states" aria-label="Отбор по статусу"></nav>
+<div class="g-panel"><div class="g-line filters"><input id="query" type="search" placeholder="ФИО, никнейм, компания или комментарий" aria-label="Поиск по гостям"><button id="advanced" aria-expanded="false" aria-controls="selectors">Фильтры</button><button id="reset">Сбросить</button><span id="feedback" role="status">Загружаем список…</span></div>
+<div id="selectors" hidden></div>
+<div class="g-scroll"><table id="grid"><thead><tr></tr></thead><tbody></tbody></table></div>
+<div class="g-line g-foot"><span id="range"></span><label>На странице <select id="limit"><option>25</option><option>50</option><option>100</option></select></label><div id="pager"></div></div></div>
+<dialog id="editor"><form id="card">{% csrf_token %}
+<div class="g-line"><h2>Гость</h2><button type="button" id="close" aria-label="Закрыть">✕</button></div>
+<div class="sheet-body">
+<div id="lookup-person"><label>Найти человека в базе<input type="search" id="person" placeholder="Фамилия, имя или никнейм" autocomplete="off"></label><div id="matches"></div><button type="button" id="unlink" hidden>Ввести нового человека</button></div>
+<div id="event-fields" class="field-grid"></div>
+<h3>Данные человека</h3><p id="scope-hint">Изменения этих полей будут видны во всех мероприятиях.</p>
+<div id="contact-fields" class="field-grid"></div>
+<label id="distinct" hidden><input type="checkbox" id="new-person"> Создать отдельную карточку при совпадении ФИО</label>
+<a id="profile" target="_blank" rel="noopener">Открыть карточку человека ↗</a>
+</div>
+<div class="sheet-footer"><div id="failure" role="alert"></div><div class="g-actions"><button type="button" id="remove">Убрать из списка</button><button type="button" id="dismiss-card">Отмена</button><button class="primary" id="commit">Сохранить</button></div></div>
+</form></dialog>
+</main>
+{% endblock %}

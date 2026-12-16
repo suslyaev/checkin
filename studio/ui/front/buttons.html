@@ -1,0 +1,1 @@
+<form class="check">{% csrf_token %}<button type="button" data-post="{% url 'confirm_checkin' c.pk %}" class="solid">Подтвердить</button><button type="button" data-post="{% url 'cancel_checkin' c.pk %}">Отменить</button><output></output></form>

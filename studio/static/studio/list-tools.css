@@ -1,0 +1,258 @@
+#content #changelist .board {
+  gap: 12px;
+  padding: 12px;
+  align-items: center;
+}
+#content #changelist #toolbar {
+  flex: 1 1 310px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#changelist #changelist-search > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  position: relative;
+}
+#changelist #changelist-search label[for="searchbar"] {
+  position: absolute;
+  top: 11px;
+  left: 13px;
+  width: 18px;
+  margin: 0;
+  line-height: 18px;
+}
+#changelist #changelist-search label img {
+  width: 17px;
+  height: 17px;
+  vertical-align: middle;
+}
+#content #changelist #toolbar #searchbar {
+  flex: 1 1 140px;
+  min-width: 0;
+  max-width: 460px;
+  padding: 0 12px 0 38px;
+  background: #f1f4f8;
+  border: 1px solid #e3e8ef;
+  font: 400 15px var(--font-family-primary);
+  border-radius: 10px;
+  height: 42px;
+  box-sizing: border-box;
+  margin: 0;
+}
+#content #changelist #toolbar #changelist-search input[type="submit"],
+#content #changelist .board .chips button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  min-height: 42px;
+  border: 0;
+  padding: 0 16px;
+  border-radius: 10px;
+  font: 600 14px var(--font-family-primary);
+  box-sizing: border-box;
+  margin: 0;
+  cursor: pointer;
+}
+#content #changelist #toolbar #changelist-search input[type="submit"] {
+  background: #1768bd;
+  color: white;
+  min-width: 94px;
+  box-shadow: none;
+}
+#content #changelist #toolbar #changelist-search input[type="submit"]:hover {
+  background: #10569f;
+}
+#changelist-search .small {
+  flex-basis: 100%;
+  padding: 0 4px;
+}
+#changelist .board .chips {
+  gap: 6px;
+}
+#filtering:before {
+  content: "";
+  width: 17px;
+  height: 17px;
+  margin-right: 7px;
+  background: center/contain no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23175eab' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 7h3m5 0h10M3 17h10m5 0h3'/%3E%3Ccircle cx='8' cy='7' r='2.5'/%3E%3Ccircle cx='16' cy='17' r='2.5'/%3E%3C/svg%3E");
+}
+#content #changelist #filtering[aria-expanded="true"] {
+  background: #dcecff;
+  color: #125ba6;
+}
+#content #changelist #changelist-filter {
+  position: static;
+  margin: 0 0 14px;
+  width: 100%;
+  max-width: none;
+  padding: 16px 18px 20px;
+  box-sizing: border-box;
+  background: white;
+  border: 1px solid #dbe4ef;
+  border-radius: 14px;
+  overflow: visible;
+  order: initial;
+}
+.filter-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.filter-top strong {
+  font-size: 16px;
+  margin-right: auto;
+}
+.filter-top .fold {
+  background: transparent;
+  border: 0;
+  color: #225f9f;
+  font: 600 13px var(--font-family-primary);
+  cursor: pointer;
+  padding: 6px;
+}
+#changelist-filter .filter-top a {
+  color: #1768bd;
+  font-weight: 600;
+}
+.filter-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+  gap: 14px 18px;
+  align-items: start;
+}
+.filter-fields section {
+  min-width: 0;
+}
+#changelist-filter .filter-fields :is(h3, summary) {
+  font-size: 14px;
+  font-weight: 600;
+  color: #243952;
+  padding: 0;
+  margin: 0 0 8px;
+  line-height: 20px;
+}
+#changelist-filter .filter-fields details {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+#changelist-filter .filter-fields ul {
+  padding: 0;
+  margin: 0;
+  max-height: 230px;
+  overflow: auto;
+}
+#changelist-filter .filter-fields ul:has(select) {
+  max-height: none;
+  overflow: visible;
+}
+#changelist-filter .filter-fields li {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+#changelist-filter .filter-fields li > a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #354f6a;
+}
+#changelist-filter .filter-fields li.selected > a,
+#changelist-filter .filter-fields li > a:hover {
+  color: #135fa9;
+  background: #e9f3ff;
+}
+#changelist-filter .filter-fields .select2-container {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100%;
+}
+#changelist-filter .filter-fields .select2-selection {
+  background: #f5f8fc;
+  border: 1px solid #d6e0eb;
+  border-radius: 10px;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 3px 7px;
+}
+#changelist-filter .filter-fields .select2-container--focus .select2-selection {
+  border-color: #2688eb;
+  box-shadow: 0 0 0 2px #2688eb25;
+}
+#changelist-filter .filter-fields .select2-selection__choice {
+  padding: 4px 8px;
+  background: #e1eeff;
+  color: #174f8c;
+  border: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#changelist-filter .filter-fields .select2-search__field {
+  max-width: 100%;
+  height: 26px;
+  margin: 4px 0;
+  font: 14px var(--font-family-primary);
+}
+.change-list .select2-dropdown {
+  border-color: #ccd9e8;
+  box-shadow: 0 7px 20px #1e406716;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.change-list .select2-results__option {
+  padding: 9px 12px;
+}
+@media (max-width: 767px) {
+  #content #changelist .board .chips button {
+    font-size: 13px;
+    height: 38px;
+    min-height: 38px;
+    padding-inline: 10px;
+  }
+  #content #changelist #toolbar #searchbar {
+    max-width: none;
+    flex-basis: 90px;
+  }
+  #content #changelist #toolbar #changelist-search input[type="submit"] {
+    min-width: 76px;
+    padding-inline: 12px;
+  }
+  #content #changelist #changelist-filter {
+    padding: 12px;
+  }
+  .filter-top {
+    gap: 8px;
+  }
+  .filter-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+#changelist-filter .filter-fields .simple-filter {
+  width: 100%;
+  height: 42px;
+  background: #f5f8fc;
+  color: #213956;
+  border: 1px solid #d6e0eb;
+  border-radius: 10px;
+  font: 14px var(--font-family-primary);
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+#changelist-filter .filter-fields h3:first-letter {
+  text-transform: uppercase;
+}
+@media (min-width: 1150px) {
+  #changelist-filter .filter-fields:has(section:nth-child(5)) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

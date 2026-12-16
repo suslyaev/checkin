@@ -1,0 +1,443 @@
+body.change-form #content {
+  max-width: 1480px;
+  margin: auto;
+  padding: 22px 4% 4px;
+}
+body.change-form #footer {
+  padding: 0;
+  height: 12px;
+}
+body.change-form #content-main {
+  float: none;
+}
+body.change-form .breadcrumbs {
+  background: transparent;
+  padding: 14px 4% 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.change-form .record-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.change-form .record-heading > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.change-form #content .record-heading h1,
+.change-form #content .record-heading h2 {
+  font-size: 26px;
+  letter-spacing: -0.6px;
+  font-weight: 700;
+  color: #16263a;
+  line-height: 1.25;
+  margin: 0;
+}
+.change-form #content .record-heading h1:has(+ h2) {
+  font-size: 13px;
+  letter-spacing: 0;
+  font-weight: 550;
+  color: #576c84;
+  margin-bottom: 5px;
+}
+.change-form #content .record-heading .object-tools {
+  margin: 0;
+}
+.change-form #content .record-heading .object-tools a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #fff;
+  color: #225b94;
+  padding: 9px 14px;
+  min-height: 38px;
+  box-sizing: border-box;
+}
+.change-form .historylink::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: center / contain no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23225b94' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2'/%3E%3C/svg%3E");
+}
+.change-form #content fieldset.module {
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+.change-form #content fieldset.module > h2,
+.change-form #content .inline-group > h2 {
+  background: #fff;
+  color: #182434;
+  font-size: 16px;
+  font-weight: 650;
+  padding: 15px 18px;
+  border-bottom: 1px solid #e7ebf0;
+}
+.change-form #content .module .description {
+  padding: 12px 18px 0;
+  color: #58697d;
+  line-height: 1.5;
+}
+.change-form #content .form-row {
+  padding: 14px 18px;
+}
+.change-form #content .form-row .readonly {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.change-form #content .field-audit_log_table .readonly,
+.change-form .tabular {
+  overflow-x: auto;
+}
+.change-form #content .form-multiline {
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+.change-form #content .form-multiline > div {
+  max-width: 100%;
+  min-width: 0;
+}
+.change-form #content .fieldBox {
+  margin: 0;
+  max-width: 100%;
+}
+.change-form
+  #content
+  .form-row
+  :is(input:not([type="checkbox"], [type="radio"]), textarea, select) {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.change-form .related-widget-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  max-width: 100%;
+  min-width: 0;
+}
+.change-form .related-widget-wrapper .select2-container {
+  max-width: 100%;
+  min-width: 0;
+}
+.change-form .related-widget-wrapper .select2-selection {
+  border-radius: 9px;
+  border-color: #c5cfdb;
+  min-height: 38px;
+}
+.change-form
+  .related-widget-wrapper
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 36px;
+}
+.change-form
+  .related-widget-wrapper
+  .select2-selection--single
+  .select2-selection__arrow {
+  height: 36px;
+}
+.change-form #content .related-widget-wrapper-link {
+  margin: 0;
+  padding: 8px;
+  box-sizing: border-box;
+  line-height: 1;
+  border-radius: 8px;
+  background: #eff4fa;
+}
+.change-form #content .related-widget-wrapper-link:not([href]) {
+  background: #f5f6f8;
+  opacity: 0.48;
+}
+.change-form #content .related-widget-wrapper-link[href]:hover {
+  background: #dcecff;
+}
+.change-form #content .related-widget-wrapper-link img {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+.change-form
+  #content
+  .related-widget-wrapper-link[href]:not(.delete-related)
+  img,
+.change-form .add-row a:before {
+  filter: brightness(0) saturate(100%) invert(34%) sepia(90%) saturate(980%)
+    hue-rotate(177deg);
+}
+.change-form
+  #content
+  .form-row
+  :is(.readonly a.button, .readonly button, .field-find_duplicates_button a),
+.change-form #content .field-find_duplicates_button .readonly a,
+.change-form #content .add-row a {
+  background: #e9f3ff !important;
+  color: #145ca4 !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  max-width: 100%;
+  padding: 9px 14px !important;
+  font: 600 13px/20px var(--font-family-primary) !important;
+  text-align: center;
+  text-decoration: none !important;
+  cursor: pointer;
+  white-space: normal;
+}
+.change-form #content .form-row .readonly a.button,
+.change-form #content .add-row a {
+  display: inline-flex;
+  align-items: center;
+}
+.change-form #content .add-row a:before {
+  content: "＋";
+  margin-right: 6px;
+}
+.change-form #content .form-row .readonly :is(button, a.button):hover,
+.change-form #content .field-find_duplicates_button .readonly a:hover,
+.change-form #content .add-row a:hover {
+  background: #dcecff !important;
+}
+.change-form #content .field-get_buttons_action .readonly > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px !important;
+  min-width: 0 !important;
+  align-items: center;
+}
+.change-form #content .field-get_buttons_action .readonly > div > div {
+  width: auto !important;
+  background: #f0f3f7;
+  color: #445976;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.change-form
+  #content
+  .form-row
+  .readonly
+  :is(button.button-cancelled, button.button-cancel-checkin) {
+  background: #fff0ef !important;
+  color: #b52732 !important;
+}
+.change-form #content .form-row .readonly button.button-cancel {
+  margin: 6px 0 0;
+}
+.change-form #content .record-bar {
+  position: sticky;
+  bottom: 10px;
+  z-index: 25;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid #dce2eb;
+  border-radius: 15px;
+  overflow: visible;
+  box-shadow: 0 6px 24px #162c4e16;
+  box-sizing: border-box;
+  width: 100%;
+}
+.change-form
+  #content
+  .record-bar
+  :is(input[type="submit"], a.deletelink, a.closelink, summary) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  min-height: 40px;
+  height: auto;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  text-transform: none;
+  font: 600 14px/20px var(--font-family-primary);
+  letter-spacing: 0;
+  color: #1b5b9d;
+  background: #edf4fc;
+  white-space: normal;
+  text-decoration: none;
+}
+.change-form
+  #content
+  .record-bar
+  :is(input[type="submit"], a.closelink, summary):hover {
+  background: #dcecff;
+}
+.change-form #content .record-bar input.default {
+  background: #1768bd;
+  color: white;
+  min-width: 136px;
+  order: 4;
+}
+.change-form #content .record-bar input.default:hover {
+  background: #0e509c;
+}
+.change-form #content .record-bar a.deletelink {
+  margin-right: auto;
+  order: -2;
+  background: #fff;
+  color: #b42330;
+}
+.change-form #content .record-bar a.deletelink:hover {
+  background: #fff0ef;
+}
+.change-form #content .record-bar a.deletelink:before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: center / contain no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b42330' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7'/%3E%3C/svg%3E");
+}
+.record-note {
+  order: -1;
+  color: #576c84;
+  font-size: 13px;
+  margin-right: 6px;
+}
+.record-note:empty {
+  display: none;
+}
+.record-options {
+  position: relative;
+  order: 2;
+}
+.record-options summary {
+  list-style: none;
+}
+.record-options summary::-webkit-details-marker {
+  display: none;
+}
+.record-options summary:after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+  margin: -3px 1px 0 3px;
+}
+.record-options[open] summary:after {
+  transform: rotate(225deg);
+  margin-top: 3px;
+}
+.record-choices {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  right: 0;
+  background: white;
+  box-shadow: 0 6px 30px #1c355625;
+  padding: 6px;
+  border-radius: 13px;
+  border: 1px solid #dce2eb;
+  width: min(282px, 82vw);
+  box-sizing: border-box;
+}
+.change-form #content .record-bar .record-choices input[type="submit"] {
+  width: 100%;
+  background: white;
+  color: #1c3556;
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.change-form #content .record-bar .record-choices input[type="submit"]:hover {
+  background: #edf4fc;
+}
+.change-form #content form :is(input, select, textarea, a, button) {
+  scroll-margin-block: 24px 110px;
+}
+.change-form #content .record-bar:has(.record-options[open]) {
+  z-index: 40;
+}
+@media (max-width: 767px) {
+  body.change-form #content {
+    padding: 16px 3% 4px;
+  }
+  .change-form #content .record-heading h2 {
+    font-size: 23px;
+  }
+  .change-form #content .form-row {
+    padding: 12px;
+  }
+  .change-form #content .form-multiline > div,
+  .change-form #content .fieldBox,
+  .change-form #content .related-widget-wrapper {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .change-form #content .form-row .related-widget-wrapper .select2-container {
+    width: 100% !important;
+  }
+  .change-form #content .record-bar {
+    bottom: max(6px, env(safe-area-inset-bottom));
+    padding: 8px;
+    gap: 6px;
+    border-radius: 13px;
+  }
+  .change-form
+    #content
+    .record-bar
+    :is(input[type="submit"], a.deletelink, a.closelink, summary) {
+    min-height: 42px;
+    padding: 10px 12px;
+    font-size: 13px;
+    min-width: 0;
+  }
+  .change-form #content .record-bar input.default {
+    min-width: 108px;
+  }
+  .change-form #content .record-bar a.deletelink {
+    padding-inline: 7px;
+  }
+  .record-note {
+    order: -3;
+    width: 100%;
+    padding: 2px 6px;
+  }
+  .record-options {
+    position: static;
+  }
+  .record-choices {
+    right: 8px;
+    bottom: calc(100% + 3px);
+  }
+}
+@media (max-width: 359px) {
+  .change-form #content .record-bar a.deletelink:before {
+    display: none;
+  }
+  .change-form #content .record-bar input.default {
+    min-width: 0;
+  }
+  .change-form
+    #content
+    .record-bar
+    :is(input[type="submit"], a.deletelink, summary) {
+    padding-inline: 7px;
+  }
+}
+@media (max-height: 460px) {
+  .change-form #content .record-bar {
+    position: relative;
+    bottom: 0;
+  }
+}

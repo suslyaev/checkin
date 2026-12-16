@@ -1,0 +1,420 @@
+/* Boolean fields in the record form, including inline formsets. */
+body.change-form #content form input[type="checkbox"] {
+  appearance: auto;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  flex: 0 0 22px;
+  margin: 0;
+  padding: 0;
+  vertical-align: middle;
+  align-self: center;
+  accent-color: #1768bd;
+  cursor: pointer;
+  border-radius: 5px;
+}
+body.change-form #content form input[type="checkbox"]:disabled {
+  cursor: default;
+}
+body.change-form #content form input[type="checkbox"]:focus-visible {
+  outline: 3px solid #2688eb;
+  outline-offset: 3px;
+}
+.change-form
+  #content
+  .form-multiline
+  > div:has(> .fieldBox > input[type="checkbox"]) {
+  align-self: center;
+}
+.change-form
+  #content
+  .aligned
+  :is(.fieldBox, .checkbox-row):has(> input[type="checkbox"]) {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  margin: 0;
+  padding: 0;
+}
+.change-form #content .aligned input[type="checkbox"] + label {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+  min-height: 42px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  line-height: 1.4;
+  font-size: 14px;
+  font-weight: 550;
+  color: #233951;
+  cursor: pointer;
+  white-space: normal;
+}
+.change-form #content .aligned input[type="checkbox"] + label:after {
+  display: none;
+}
+.change-form #content .tabular td:has(> input[type="checkbox"]) {
+  vertical-align: middle;
+  text-align: center;
+}
+.change-form #content .tabular :is(td, th).delete {
+  text-align: center;
+  vertical-align: middle;
+}
+.change-form #content .inline-related .delete:has(input[type="checkbox"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.change-form #content .form-row label:has(> input[type="checkbox"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding-block: 6px;
+}
+.change-form #content .form-row .file-upload input[type="checkbox"] {
+  margin-inline: 6px;
+}
+@media (pointer: coarse) {
+  body.change-form #content form input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    flex-basis: 24px;
+  }
+}
+
+/* History of an object and the status log inside an action. */
+.studio-history #content {
+  width: 100%;
+  max-width: 1310px;
+  margin: 0 auto;
+  padding: 24px 4% 44px;
+  box-sizing: border-box;
+}
+.studio-history #content-main {
+  float: none;
+}
+.log-path,
+.log-heading,
+.log-footer,
+.log-footer nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.log-path {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #718299;
+}
+.log-path a {
+  overflow-wrap: anywhere;
+}
+.log-path a:last-child {
+  color: #465c76;
+}
+.log-heading,
+.log-footer {
+  justify-content: space-between;
+}
+.log-heading {
+  margin: 16px 0 22px;
+}
+.studio-history #content .log-heading h1 {
+  font-size: clamp(24px, 3vw, 31px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+  color: #16283e;
+  margin: 0;
+}
+.log-heading a,
+.log-footer nav :is(a, span) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: #1761a9;
+  background: white;
+  font-weight: 600;
+  padding: 10px 15px;
+  min-height: 40px;
+  box-sizing: border-box;
+}
+.log-heading a:hover,
+.log-footer nav a:hover {
+  background: #e1efff;
+}
+#change-history {
+  background: white;
+  border: 1px solid #dce3ed;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 3px 9px #15365705;
+}
+.log-footer {
+  border-top: 1px solid #e5ebf2;
+  padding: 14px 20px;
+  color: #526981;
+  font-size: 13px;
+}
+.log-footer nav {
+  gap: 4px;
+}
+.log-footer nav :is(a, span) {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 6px 10px;
+}
+.log-footer nav [aria-current] {
+  background: #1768bd;
+  color: white;
+}
+.log-empty {
+  margin: 0;
+  padding: 34px 22px;
+  font-size: 15px;
+  color: #506680;
+}
+.change-form #content .form-row.field-audit_log_table {
+  padding: 20px;
+}
+.change-form
+  #content
+  .field-audit_log_table
+  :is(
+    .form-multiline,
+    .form-multiline > div,
+    .fieldBox,
+    .flex-container:has(> .readonly)
+  ) {
+  display: block;
+  float: none;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+.change-form #content .field-audit_log_table label {
+  display: block;
+  float: none;
+  width: auto;
+  max-width: none;
+  padding: 0;
+  margin: 0 0 14px;
+  color: #1b3048;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.change-form #content .field-audit_log_table label:after {
+  display: none;
+}
+.change-form #content .field-audit_log_table .readonly {
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #e0e7ef;
+  border-radius: 12px;
+  background: #fff;
+  color: #506882;
+}
+.change-form #content .field-audit_log_table .readonly:not(:has(table)) {
+  padding: 16px;
+  background: #f7f9fc;
+}
+#content :is(#change-history, .field-audit_log_table) table {
+  table-layout: fixed;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0;
+  border: 0;
+  border-spacing: 0;
+  border-collapse: separate !important;
+}
+#content :is(#change-history, .field-audit_log_table) tr {
+  background: white;
+}
+#content :is(#change-history, .field-audit_log_table) :is(th, td) {
+  border: 0 !important;
+  text-align: left;
+  vertical-align: middle;
+  padding: 16px 20px !important;
+  box-sizing: border-box;
+  font: 400 14px/1.55 var(--font-family-primary);
+  color: #22374e;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#content :is(#change-history, .field-audit_log_table) thead th {
+  background: #f5f8fc;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #526981;
+  padding-block: 13px !important;
+}
+#content :is(#change-history, .field-audit_log_table) tbody :is(th, td) {
+  border-top: 1px solid #e8edf3 !important;
+}
+#content :is(#change-history, .field-audit_log_table) tbody tr:hover {
+  background: #f8fbff;
+}
+#content :is(#change-history, .field-audit_log_table) tbody tr:hover > * {
+  background: transparent;
+}
+#change-history thead th:first-child {
+  width: 21%;
+}
+#change-history thead th:nth-child(2) {
+  width: 26%;
+}
+#change-history time,
+.field-audit_log_table tbody td:first-child {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#change-history time span,
+.field-audit_log_table tbody td:first-child span {
+  color: #59718c;
+  margin-left: 5px;
+}
+.log-user strong,
+.log-user span {
+  display: block;
+}
+.log-user strong {
+  font-weight: 600;
+}
+.log-user strong + span {
+  font-size: 13px;
+  color: #61758c;
+  margin-top: 2px;
+}
+.log-status {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: #edf1f6;
+  color: #405972;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.log-status[data-tone="confirmed"] {
+  background: #e6f1ff;
+  color: #155da8;
+}
+.log-status[data-tone="invite"] {
+  background: #f0ebff;
+  color: #624699;
+}
+.log-status[data-tone="arrived"] {
+  background: #e0f6eb;
+  color: #166848;
+}
+.log-status[data-tone="cancel"] {
+  background: #ffecef;
+  color: #a9273a;
+}
+@media (max-width: 850px) {
+  .studio-history #content {
+    padding: 18px 3% 30px;
+  }
+  .log-heading {
+    margin: 12px 0 16px;
+  }
+  .change-form #content .form-row.field-audit_log_table {
+    padding: 14px 12px;
+  }
+  #content :is(#change-history, .field-audit_log_table) :is(table, tbody) {
+    display: block;
+  }
+  #content :is(#change-history, .field-audit_log_table) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #content :is(#change-history, .field-audit_log_table) tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+    padding: 16px;
+  }
+  #content :is(#change-history, .field-audit_log_table) tbody tr + tr {
+    border-top: 1px solid #dfe6ef;
+  }
+  #content :is(#change-history, .field-audit_log_table) tbody :is(th, td) {
+    display: block;
+    border: 0 !important;
+    padding: 0 !important;
+    min-width: 0;
+  }
+  #content
+    :is(#change-history, .field-audit_log_table)
+    tbody
+    tr
+    > :first-child {
+    font-size: 13px;
+    color: #52677e;
+  }
+  #content
+    :is(#change-history, .field-audit_log_table)
+    tbody
+    tr
+    > :nth-child(2) {
+    text-align: right;
+    font-size: 13px;
+  }
+  #change-history .log-copy {
+    grid-column: 1/-1;
+  }
+  .field-audit_log_table td[data-label]:before {
+    content: attr(data-label);
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #546b85;
+    margin-bottom: 6px;
+  }
+  .log-status {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+  .log-footer {
+    padding: 12px 16px;
+  }
+}
+@media (max-width: 480px) {
+  #content .field-audit_log_table tbody tr {
+    gap: 10px 8px;
+    padding: 12px;
+  }
+  .log-path {
+    font-size: 13px;
+    gap: 5px;
+  }
+  #change-history time span,
+  .field-audit_log_table tbody td:first-child span {
+    margin: 0;
+    display: block;
+  }
+}

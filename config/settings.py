@@ -180,3 +180,11 @@ DATA_UPLOAD_MAX_NUMBER_FIELDS = 10000
 
 # Табличный интерфейс /table/ (ZenTable-подобный UI)
 ATTENDLY_TABLE_ENABLED = env.bool('ATTENDLY_TABLE_ENABLED', default=True)
+
+# Optional Studio UI. Its admin templates must never enter the classic template cache.
+STUDIO_ENABLED = env.bool("STUDIO_ENABLED", default=False)
+if STUDIO_ENABLED:
+    INSTALLED_APPS.append("studio")
+    MIDDLEWARE.insert(0, "studio.integration.StudioMiddleware")
+    TEMPLATES[0]["NAME"] = "django"
+    TEMPLATES[0]["BACKEND"] = "studio.integration.DjangoTemplates"
