@@ -1,22 +1,32 @@
 {% extends "admin/event/staged_import/contact_review.html" %}
 {% load static %}
-{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'studio/import.css' %}">{% endblock %}
+{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'studio/import.css' %}?v=2">{% endblock %}
+{% block messages %}{% endblock %}
 {% block import_overview %}
+  {% for message in messages %}
+    {% if message.extra_tags != "upload-summary" %}
+      <p class="review-notice {{ message.level_tag }}">{{ message }}</p>
+    {% endif %}
+  {% endfor %}
   {% include "admin/event/staged_import/steps.html" with review=True %}
   <section class="import-card" aria-label="Результаты проверки">
     <dl class="import-stats">
       <div><dt>Всего строк</dt><dd>{{ summary.total }}</dd></div>
       <div><dt>К загрузке</dt><dd>{{ summary.active }}</dd></div>
       <div><dt>Исключено</dt><dd>{{ summary.excluded }}</dd></div>
-      <div><dt>Новые контакты</dt><dd class="import-action-create">{{ summary.create_count }}</dd></div>
+      <div><dt>Новые</dt><dd class="import-action-create">{{ summary.create_count }}</dd></div>
       <div><dt>Обновления</dt><dd class="import-action-update">{{ summary.update_count }}</dd></div>
-      <div><dt>С ошибками</dt><dd {% if summary.error_rows %}class="import-error"{% endif %}>{{ summary.error_rows }}</dd></div>
-      <div><dt>С предупреждениями</dt><dd {% if summary.warning_rows %}class="import-action-confirm"{% endif %}>{{ summary.warning_rows }}</dd></div>
+      <div><dt>Ошибки</dt><dd {% if summary.error_rows %}class="import-error"{% endif %}>{{ summary.error_rows }}</dd></div>
+      <div><dt>Предупреждения</dt><dd {% if summary.warning_rows %}class="import-action-confirm"{% endif %}>{{ summary.warning_rows }}</dd></div>
     </dl>
+    {% if summary.will_register_count or summary.will_update_status_count or summary.already_registered_count %}
     <p>Новых регистраций — {{ summary.will_register_count }} · Обновлений статуса — {{ summary.will_update_status_count }} · Уже зарегистрировано — {{ summary.already_registered_count }}</p>
+    {% endif %}
     {% if summary.auto_matched_count %}<p class="import-action-auto">Совпадений по ФИО без отчества — {{ summary.auto_matched_count }}. Проверьте их с помощью фильтра.</p>{% endif %}
     {% if not summary.can_import %}
-      <p class="import-error">Исправьте ошибки или исключите проблемные строки. Требуют подтверждения совпадения ({{ summary.confirm_count }}) и новые значения справочников ({{ summary.pending_refs_count }}).</p>
+      <p class="import-error">{% if summary.error_rows %}Исправьте ошибки или исключите строки с ошибками. {% endif %}
+        {% if summary.confirm_count %}Подтвердите совпадения ({{ summary.confirm_count }}). {% endif %}
+        {% if summary.pending_refs_count %}Проверьте новые значения справочников ({{ summary.pending_refs_count }}).{% endif %}</p>
     {% endif %}
   </section>
 {% endblock %}

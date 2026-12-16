@@ -99,7 +99,9 @@ class StudioTests(TestCase):
         self.assertNotContains(upload, 'href="/studio/table/"')
         self.assertContains(upload, "studio/import.css")
         self.assertNotContains(self.client.get(path), "studio/import.css")
-        data = "Фамилия,Имя\nИванов,Иван\n".encode()
+        data = ("Фамилия,Имя,Категория\n" + "".join(
+            f"Иванов{i},Иван,Гость\n" for i in range(8)
+        )).encode()
         response = self.client.post(
             "/studio" + path, {"file": SimpleUploadedFile("contacts.csv", data)},
             follow=True,
@@ -107,6 +109,19 @@ class StudioTests(TestCase):
         self.assertContains(response, 'class="import-stats"')
         self.assertContains(response, 'id="staged-import-form"')
         self.assertContains(response, 'value="import"')
+
+        self.assertContains(response, 'Строки (8)')
+        self.assertNotContains(response, 'Загружено строк:')
+
+    def test_transfer_forms(self):
+        for model in ("action", "contact"):
+            for operation in ("import", "export"):
+                path = f"/admin/event/{model}/{operation}/"
+                with self.subTest(path=path):
+                    page = self.client.get("/studio" + path)
+                    self.assertContains(page, "studio/transfer.css")
+                    self.assertContains(page, 'name="format"')
+                    self.assertNotContains(self.client.get(path), "studio/transfer.css")
 
     def test_pages_and_assets(self):
         self.assertTrue(finders.find("studio/studio.css"))

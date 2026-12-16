@@ -405,8 +405,8 @@
               <li>
                 <label>
                   <input type="checkbox" name="confirm_ref_{{ panel.field }}" value="{{ item.value }}" {% if item.confirmed %}checked{% endif %}>
-                  «{{ item.value }}» — <span class="row-numbers">строки: {% for n in item.row_numbers %}{{ n }}{% if not forloop.last %}, {% endif %}{% endfor %}</span>
-                </label>
+                  «{{ item.value }}»
+                </label> — {% include "admin/event/staged_import/row_numbers.html" %}
               </li>
             {% endfor %}
           </ul>
@@ -420,7 +420,7 @@
         <ul>
           {% for item in unresolved_producers %}
             <li>
-              «{{ item.value }}» — <span class="row-numbers">строки: {% for n in item.row_numbers %}{{ n }}{% if not forloop.last %}, {% endif %}{% endfor %}</span>
+              «{{ item.value }}» — {% include "admin/event/staged_import/row_numbers.html" %}
               {% if can_create_producers %}
                 <div class="producer-create" data-producer-create>
                   <input type="text" name="new_producer_{{ forloop.counter0 }}_last_name" value="{{ item.last_name }}" placeholder="Фамилия">

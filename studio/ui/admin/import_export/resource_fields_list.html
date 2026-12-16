@@ -1,0 +1,7 @@
+<details class="transfer-guide">
+  <summary>Поля выгрузки</summary>
+  {% for resource, fields in fields_list %}
+    {% if fields_list|length > 1 %}<h3>{{ resource }}</h3>{% endif %}
+    <p>{{ fields|join:", " }}</p>
+  {% endfor %}
+</details>

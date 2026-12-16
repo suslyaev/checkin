@@ -1,0 +1,5 @@
+{% extends "admin/import_export/base.html" %}
+{% load static %}
+{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'studio/transfer.css' %}">{% endblock %}
+{% block bodyclass %}{{ block.super }} studio-transfer{% endblock %}
+{% block content_title %}<h1>{{ title }} · {{ opts.verbose_name_plural|capfirst }}</h1>{% endblock %}
