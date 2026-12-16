@@ -91,6 +91,23 @@ class StudioTests(TestCase):
                 self.assertContains(response, 'class="condensed preview')
                 self.assertNotContains(self.client.get(path), marker)
 
+    def test_staged_import_in_studio(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        path = "/admin/staged-import/contacts/"
+        upload = self.client.get("/studio" + path)
+        self.assertNotContains(upload, 'href="/studio/table/"')
+        self.assertContains(upload, "studio/import.css")
+        self.assertNotContains(self.client.get(path), "studio/import.css")
+        data = "Фамилия,Имя\nИванов,Иван\n".encode()
+        response = self.client.post(
+            "/studio" + path, {"file": SimpleUploadedFile("contacts.csv", data)},
+            follow=True,
+        )
+        self.assertContains(response, 'class="import-stats"')
+        self.assertContains(response, 'id="staged-import-form"')
+        self.assertContains(response, 'value="import"')
+
     def test_pages_and_assets(self):
         self.assertTrue(finders.find("studio/studio.css"))
         self.assertTrue(finders.find("studio/guests.js"))

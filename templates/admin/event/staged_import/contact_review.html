@@ -361,6 +361,7 @@
       <div id="staged-import-loading-text">Загружаем таблицу ({{ summary.total }} строк)…</div>
     </div>
   </div>
+  {% block import_overview %}
   <ol class="staged-import-steps">
     <li>1. Загрузка файла</li>
     <li class="active">2. Проверка и правка</li>
@@ -385,6 +386,7 @@
     {% endif %}
   </div>
 
+  {% endblock %}
   <form method="post" id="staged-import-form">
     {% csrf_token %}
     {# Enter в любом поле таблицы — «Применить правки», а не массовое действие ниже. #}

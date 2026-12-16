@@ -1,0 +1,24 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'studio/import.css' %}">{% endblock %}
+{% block content %}
+<div class="import-upload">
+  {% include "admin/event/staged_import/steps.html" %}
+  <form class="import-card" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <h2><label for="{{ form.file.id_for_label }}">Файл с контактами</label></h2>
+    <p>Выберите файл XLSX или CSV до 10 МБ. Перед импортом можно исправить данные и исключить лишние строки.</p>
+    {{ form.non_field_errors }}
+    {{ form.file.errors }}
+    {{ form.file }}
+    <div class="staged-import-actions">
+      <button type="submit" class="btn-primary">Проверить данные →</button>
+      <a class="btn-secondary" href="{{ template_url }}">Скачать шаблон XLSX</a>
+    </div>
+  </form>
+  <details class="import-card">
+    <summary>Как указать больше трёх соцсетей?</summary>
+    <p>Продолжите нумерацию столбцов из шаблона. Для четвёртой соцсети добавьте «Соцсеть 4», «Ссылка 4» и «Подписчики 4». Количество соцсетей не ограничено.</p>
+  </details>
+</div>
+{% endblock %}
