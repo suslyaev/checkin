@@ -124,3 +124,7 @@ GRANT ALL ON SCHEMA public TO public;
 ```
 docker exec -i postgres_db psql -U admin -d main < ~/postgres_data/backups/db_backup_<актуальная дата файла>.sql
 ```
+
+## MCP
+
+[Установка, подключение и инструменты Attendly MCP](attendly_mcp/README.md)

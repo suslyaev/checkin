@@ -2,12 +2,15 @@
 
 from django.urls import include, path
 
+from attendly_mcp.oauth import authorize
 from config import views as portal
 
-from . import guest_edit, views
+from . import guest_edit, mcp_keys, views
 from .admin_site import site
 
 routes = [
+    path("admin/mcp-authorize/", authorize, name="mcp_authorize"),
+    path("mcp/", mcp_keys.keys, name="mcp_keys"),
     path("", views.schedule, name="home"),
     path("portal/", portal.home, name="portal"),
     path("entry/<int:pk>/", views.entry, name="entry"),

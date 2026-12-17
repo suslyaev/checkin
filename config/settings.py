@@ -188,3 +188,6 @@ if STUDIO_ENABLED:
     MIDDLEWARE.insert(0, "studio.integration.StudioMiddleware")
     TEMPLATES[0]["NAME"] = "django"
     TEMPLATES[0]["BACKEND"] = "studio.integration.DjangoTemplates"
+
+# Canonical external HTTPS origin, without a path. Empty disables remote MCP.
+MCP_PUBLIC_ORIGIN = env("MCP_PUBLIC_ORIGIN", default="").rstrip("/")

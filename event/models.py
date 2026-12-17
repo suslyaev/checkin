@@ -462,3 +462,17 @@ class CommunityMember(models.Model):
                 name='unique_community_member'
             )
         ]
+
+
+class MCPAccess(models.Model):
+    user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name="mcp_access")
+    name = models.CharField(max_length=80)
+    digest = models.CharField(max_length=64, unique=True)
+    session_hash = models.CharField(max_length=64)
+    write = models.BooleanField(default=False)
+    created = models.DateTimeField(auto_now_add=True)
+    expires = models.DateTimeField()
+    oauth = models.BooleanField(default=False)
+    challenge = models.CharField(max_length=43, blank=True)
+    client_hash = models.CharField(max_length=64, blank=True)
+    audience = models.CharField(max_length=512, blank=True)

@@ -1,0 +1,11 @@
+{% extends 'front/base.html' %}
+{% block title %}Подключить ChatGPT · Attendly{% endblock %}
+{% block content %}{% include 'mcp_style.html' %}
+<div class="mc"><section><h1>Подключить ChatGPT?</h1>
+<p>Аккаунт Studio · {{ user.get_username }}</p>
+<p>ChatGPT получит доступ на 30 дней к доступным вам мероприятиям, спискам гостей, контактам и другим данным админки. Данные могут содержать персональную информацию. Разрешайте подключение, только если сами начали его в ChatGPT.</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="binding" value="{{ binding }}">
+<label><input type="checkbox" name="write" value="1"> Разрешить также запись, включая чекины, редактирование и удаление в пределах моих прав</label>
+<p>Отозвать доступ можно в меню Studio → Ключи и подключения MCP.</p>
+<div class="mcrow"><button class="solid" name="decision" value="allow">Подключить</button><button name="decision" value="deny">Отказаться</button></div></form></section></div>
+{% endblock %}
