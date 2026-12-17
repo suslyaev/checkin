@@ -1,4 +1,5 @@
-<header class="sbar"><a href="/studio/" class="word"><i></i>Attendly <em>Studio</em></a>
+{% load static %}
+<header class="sbar"><a href="/studio/" class="word"><img src="{% static 'img/logo.png' %}" width="30" height="30" alt="">Attendly <em>Studio</em></a>
 {% if user.is_authenticated %}
 <nav><a href="/studio/">Афиша</a>{% for m in shortcuts %}<a href="{{ m.admin_url }}">{{ m.name }}</a>{% endfor %}<a href="/studio/portal/">Портал</a></nav>
 <button type="button" id="sections">Меню <span>⌘ K</span></button>
