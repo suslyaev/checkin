@@ -6,6 +6,7 @@ from django.conf.urls.static import static
 from config import views
 
 urlpatterns = [
+    path("favicon.ico", views.favicon, name="favicon"),
     path('table/', include('table.urls')),
     path('', views.home, name='home'),
     path('health/', views.health, name='health'),

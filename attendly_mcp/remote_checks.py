@@ -127,6 +127,17 @@ class RemoteTests(TransactionTestCase):
                     for t in rpc(token, "tools/list").json()["result"]["tools"]
                 ]
 
+            info = rpc(
+                raw,
+                "initialize",
+                protocolVersion="2025-11-25",
+                capabilities={},
+                clientInfo={"name": "test", "version": "1"},
+            ).json()["result"]["serverInfo"]
+            self.assertEqual(info["websiteUrl"], issuer + "/")
+            self.assertEqual(
+                info["icons"][0]["src"], issuer + "/static/img/attendly-192.png"
+            )
             self.assertNotIn("check_in", names(raw))
             write = issue(self.user, "desk", True)
             self.assertIn("check_in", names(write))

@@ -389,3 +389,15 @@ class ContactCreateView(View):
 
         except Exception as e:
             return JsonResponse({'error': str(e)}, status=400)
+
+
+def favicon(request):
+    from django.conf import settings
+    from django.http import FileResponse
+
+    response = FileResponse(
+        (settings.BASE_DIR / "static/img/favicon.ico").open("rb"),
+        content_type="image/x-icon",
+    )
+    response["Cache-Control"] = "public, max-age=86400"
+    return response
