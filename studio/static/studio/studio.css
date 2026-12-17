@@ -104,16 +104,10 @@ button {
   font: italic 21px Georgia;
   margin-left: 6px;
 }
-.word i {
-  width: 26px;
-  height: 26px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--accent) 0 5px,
-    transparent 5px 8px
-  );
-  transform: skew(-18deg);
-  margin-right: 10px;
+.sbar .word img {
+  display: block;
+  flex: none;
+  margin-right: 8px;
 }
 .sbar nav,
 .chips,
@@ -865,13 +859,6 @@ body.change-list #container {
   font: 500 18px var(--font-family-primary);
   color: var(--accent);
   letter-spacing: -0.45px;
-}
-.word i {
-  background: repeating-linear-gradient(
-    90deg,
-    #2688eb 0 5px,
-    transparent 5px 8px
-  );
 }
 .sbar nav a[aria-current],
 .sbar nav a:hover,
