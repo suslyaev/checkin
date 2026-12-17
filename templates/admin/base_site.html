@@ -44,6 +44,7 @@
 </div>
 {% endif %}
 {% endblock %}
+{% block responsive %}{{ block.super }}{% include 'attendly_icons.html' %}{% endblock %}
 {% block extrastyle %}
     {{ block.super }}
     <link rel="stylesheet" type="text/css" href="{% static 'css/custom_admin.css' %}">

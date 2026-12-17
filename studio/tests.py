@@ -35,6 +35,16 @@ class DisabledTests(SimpleTestCase):
 
 @skipUnless(settings.STUDIO_ENABLED, "Studio disabled")
 class StudioTests(TestCase):
+    def test_public_icons(self):
+        client = Client()
+        icon = client.get("/favicon.ico")
+        self.assertEqual(icon.status_code, 200)
+        self.assertEqual(icon["Content-Type"], "image/x-icon")
+        self.assertTrue(b"".join(icon.streaming_content).startswith(b"\x00\x00\x01\x00"))
+        for path in ("/", "/studio/", "/admin/login/", "/studio/admin/login/"):
+            self.assertContains(client.get(path), 'href="/favicon.ico"')
+
+
     @classmethod
     def setUpTestData(cls):
         cls.user = CustomUser.objects.create_superuser(phone="+79990000001")

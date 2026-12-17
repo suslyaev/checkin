@@ -12,19 +12,31 @@ from django.core.exceptions import ObjectDoesNotExist, PermissionDenied, Validat
 from django.db import IntegrityError, close_old_connections, transaction
 from django.http import HttpRequest
 from mcp.server.fastmcp import FastMCP
-from mcp.types import ToolAnnotations
+from mcp.types import Icon, ToolAnnotations
 
 from event.management.commands.mcp_token import MAX_AGE, SALT
 from event.models import CustomUser
 
 from . import catalog, operations, people
-from .access import authenticate
+from .access import authenticate, origin
 
 remote_token = ContextVar("remote_token", default=None)
 
 
 def build_server(transport_security):
+    site = origin()
     return FastMCP(
+        website_url=site + "/" if site else None,
+        icons=[
+            Icon(
+                src=f"{site}/static/img/attendly-{size}.png",
+                mimeType="image/png",
+                sizes=[f"{size}x{size}"],
+            )
+            for size in (192, 512)
+        ]
+        if site
+        else None,
         transport_security=transport_security,
         stateless_http=True,
         json_response=True,
