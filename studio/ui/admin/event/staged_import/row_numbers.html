@@ -1,0 +1,8 @@
+{% if item.row_numbers|length > 5 %}
+  <details class="row-list">
+    <summary>Строки ({{ item.row_numbers|length }})</summary>
+    <div>{{ item.row_numbers|join:", " }}</div>
+  </details>
+{% else %}
+  <span class="row-numbers">Строки {{ item.row_numbers|join:", " }}</span>
+{% endif %}

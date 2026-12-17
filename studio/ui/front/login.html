@@ -1,0 +1,1 @@
+{% extends 'front/base.html' %}{% block content %}<section class="signin"><div class="poster"><span>ATTENDLY / STUDIO</span><h1>Встречайте<br>гостей.</h1><div class="art"></div></div><form method="post">{% csrf_token %}<h2>Вход в Studio</h2>{{ form.as_p }}<button class="solid">Войти →</button></form></section>{% endblock %}

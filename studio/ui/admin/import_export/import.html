@@ -1,0 +1,23 @@
+{% extends "admin/import_export/import.html" %}
+{% block import_instructions %}{% endblock %}
+{% block import_form_additional_info %}
+  {{ form.non_field_errors }}
+  {% if opts.model_name == "contact" or opts.model_name == "action" %}
+    <div class="transfer-guide">
+      {% if opts.model_name == "contact" %}
+        <a href="{% url 'admin:template_import_cont' %}">Скачать шаблон для людей ↓</a>
+        <p>Заполните фамилию и имя. Остальные поля можно оставить пустыми.</p>
+        <details><summary>Столбцы шаблона</summary>
+          <p>Обязательные поля — last_name, first_name.</p>
+          <p>Дополнительные поля — middle_name, nickname, company, category, type_guest, producer (фамилия продюсера), comment, social_network_name, social_network_id, social_network_subscribers.</p>
+        </details>
+      {% else %}
+        <a href="{% url 'admin:template_import_reg' %}">Скачать шаблон регистраций ↓</a>
+        <p>Укажите мероприятие (event), фамилию (last_name) и имя (first_name). Отчество (middle_name) необязательно. Если мероприятия ещё нет, оно будет создано при импорте.</p>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endblock %}
+{% block form_submit_button %}<div class="submit-row"><input type="submit" class="default" value="Проверить файл"></div>{% endblock %}
+{% block preview %}<div class="transfer-preview">{{ block.super }}</div>{% endblock %}
+{% block validation_errors %}<div class="transfer-preview">{{ block.super }}</div>{% endblock %}

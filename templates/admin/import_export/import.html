@@ -49,6 +49,7 @@
       Мы убираем его.
     {% endcomment %}
 
+    {% block import_instructions %}
     <!-- Свои инструкции -->
     <div style="display: flex; gap: 20px; justify-content: center; align-items: flex-start; padding: 20px; background: transparent; border-radius: 8px; max-width: 1200px; margin: 0 auto;">
     
@@ -100,6 +101,7 @@
   <br/>
   
 
+    {% endblock %}
     {% block import_form %}
     <form action="" method="post" enctype="multipart/form-data">
       {% csrf_token %}

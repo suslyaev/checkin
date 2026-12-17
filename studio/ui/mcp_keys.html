@@ -1,0 +1,48 @@
+{% extends 'front/base.html' %}
+{% block title %}Подключения MCP · Attendly Studio{% endblock %}
+{% block content %}
+{% include 'mcp_style.html' %}
+<div class="mc">
+<h1>Подключения MCP</h1>
+<p>Подключите ИИ к мероприятиям и гостям. Каждое подключение действует 30 дней в пределах ваших прав.</p>
+{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+{% if secret %}
+<section class="notice" role="status"><h2>Сохраните новый ключ</h2>
+<p>После закрытия страницы ключ больше не будет виден. Не отправляйте его в чат.</p>
+<div class="mcrow"><input aria-label="Новый ключ" readonly value="{{ secret }}"><button type="button" data-copy>Скопировать</button><a href="/studio/mcp/">Готово</a></div></section>
+{% endif %}
+<section><h2>Как подключиться</h2>
+{% if endpoint %}<div class="mcrow"><input aria-label="Адрес MCP" readonly value="{{ endpoint }}"><button type="button" data-copy>Скопировать адрес</button></div>
+<details open><summary>ChatGPT · через вход в Studio</summary>
+<ol><li>Откройте <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">ChatGPT Plugins ↗</a> и нажмите «+» → Add custom MCP server. Если пункта нет, проверьте доступ с администратором рабочего пространства.</li>
+<li>Укажите название Attendly, описание «Мероприятия и гости» и адрес выше. Выберите OAuth и динамическую регистрацию (DCR), если доступен выбор. Личный ключ не нужен.</li>
+<li>Проверьте предупреждение и нажмите Create as a plugin. При запросе войдите в Studio и подтвердите права. Установите плагин.</li>
+<li>В новом чате выберите @Attendly и спросите «Какие мероприятия мне доступны?». Через 30 дней потребуется повторный вход.</li></ol></details>
+<details><summary>Другие клиенты · по личному ключу</summary>
+<ol><li>Создайте ключ ниже. Для каждого клиента лучше использовать отдельный ключ.</li><li>В настройках MCP добавьте удалённый сервер Streamable HTTP и вставьте адрес выше.</li>
+<li>В поле Bearer token вставьте только ключ. Если клиент принимает HTTP-заголовки, задайте <code>Authorization: Bearer &lt;ключ&gt;</code>. Не добавляйте секрет в URL.</li>
+<li>Сохраните и вызовите <code>list_events</code>. После перевыпуска обновите ключ в клиенте.</li></ol></details>
+{% else %}<p>Удалённый доступ пока не настроен. Для ChatGPT администратору нужно включить HTTPS-сервер MCP. Локально используйте ключ в переменной <code>ATTENDLY_MCP_TOKEN</code> сервера Attendly.</p>{% endif %}
+</section>
+<section><h2>Личный ключ</h2>
+<form method="post" class="mcrow">{% csrf_token %}<input name="name" aria-label="Название ключа" placeholder="Например, рабочий ноутбук" maxlength="80" required>
+<select name="write" aria-label="Доступ"><option value="0">Только чтение</option><option value="1">Чтение и запись</option></select>
+<button class="solid" name="action" value="create">Создать ключ</button></form>
+<p>Запись позволяет менять и удалять данные, если это разрешено вашей ролью. Для просмотра статистики достаточно чтения.</p></section>
+<section><h2>Мои подключения</h2>
+{% for key in keys %}<form method="post" class="mcrow item">{% csrf_token %}<input type="hidden" name="id" value="{{ key.pk }}">
+<div><strong>{{ key.name }}</strong> · {{ key.oauth|yesno:"OAuth,Личный ключ" }} · {{ key.write|yesno:"Чтение и запись,Только чтение" }}<br>
+<small>Создано {{ key.created|date:"d.m.Y H:i" }} · {% if key.expires <= now or key.session_hash != session_hash %}Недействительно{% else %}До {{ key.expires|date:"d.m.Y H:i" }}{% endif %}</small></div>
+{% if not key.oauth %}<button name="action" value="rotate" data-confirm="Старый ключ сразу перестанет работать. Перевыпустить?">Перевыпустить</button>{% endif %}
+<button class="danger" name="action" value="revoke" data-confirm="Отключить этот клиент от Attendly?">Отозвать</button></form>
+{% empty %}<p>Пока нет подключений.</p>{% endfor %}</section></div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(button => button.onclick = async () => {
+  const field = button.previousElementSibling;
+  try { await navigator.clipboard.writeText(field.value); button.textContent = 'Скопировано'; }
+  catch { field.select(); button.textContent = 'Скопируйте вручную'; }
+});
+document.querySelectorAll('[data-confirm]').forEach(b => b.onclick = () => confirm(b.dataset.confirm));
+{% if secret %}history.replaceState(null, '', '/studio/mcp/');{% endif %}
+</script>
+{% endblock %}

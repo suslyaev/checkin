@@ -1,0 +1,27 @@
+{% extends 'admin/change_list.html' %}
+{% load static %}
+{% block content_title %}<div class="line list-title"><h1>{{ cl.opts.verbose_name_plural|capfirst }} <small>{{ cl.result_count }}</small></h1>
+</div>{% endblock %}
+{% block search %}
+<script>
+  {
+    const tools = document.querySelector("#content-main > .object-tools");
+    if (tools) document.querySelector(".list-title")?.append(tools);
+  }
+</script>
+<div class="line board">{{ block.super }}<div class="chips"><button type="button" id="view">Таблица</button>{% if cl.has_filters %}<button type="button" id="filtering" aria-controls="changelist-filter">Фильтры{% if cl.has_active_filters %} ●{% endif %}</button>{% endif %}</div></div>{% endblock %}
+{% block responsive %}{{ block.super }}
+<script>
+  document.documentElement.classList.add("studio-loading");
+  // Keep all edit fields accessible if the card controls fail to initialise.
+  document.addEventListener("DOMContentLoaded", () => {
+    document.documentElement.classList.remove("studio-loading");
+    document.querySelectorAll("#result_list tr.preview").forEach(row => {
+      row.classList.remove("preview", "condensed", "with-status");
+    });
+  }, { once: true });
+</script>
+<noscript><style>#changelist table.cards tbody tr.condensed.preview > :is(td, th) { display: flex; }</style></noscript>
+<link rel="stylesheet" href="{% static 'studio/list-tools.css' %}?v=2">
+<script defer src="{% static 'studio/list-tools.js' %}?v=2"></script>
+{% endblock %}

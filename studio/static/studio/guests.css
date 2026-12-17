@@ -1,0 +1,534 @@
+body.guest-page #content {
+  padding: 22px 3%;
+  min-width: 0;
+}
+.guest-page #footer {
+  padding: 0;
+}
+#roster {
+  --blue: #1768bd;
+  --line: #e0e6ee;
+  --muted: #596f88;
+  max-width: 1760px;
+  margin: auto;
+}
+#roster *,
+#roster {
+  box-sizing: border-box;
+}
+#roster [hidden] {
+  display: none !important;
+}
+#roster .back-event {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+  margin-bottom: 12px;
+}
+.g-line,
+.g-actions,
+#states,
+#pager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.g-line {
+  justify-content: space-between;
+}
+#roster h1,
+#roster h2,
+#roster h3 {
+  color: #192c44;
+  margin: 0;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+#roster h1 {
+  font-size: 30px;
+}
+#roster h2 {
+  font-size: 21px;
+}
+#roster h3 {
+  font-size: 16px;
+  margin: 22px 0 6px;
+}
+#roster :is(button, input, select, textarea) {
+  margin: 0;
+  font: 500 14px/1.4 var(--font-family-primary);
+  min-width: 0;
+  max-width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #ced9e6;
+  border-radius: 10px;
+  background: #fff;
+  color: #192d45;
+  min-height: 40px;
+  height: auto;
+}
+#roster button {
+  font-weight: 600;
+  background: #edf4fc;
+  border: 0;
+  color: #175a9f;
+  white-space: normal;
+}
+#roster button:hover:not(:disabled),
+#roster #advanced[aria-expanded="true"] {
+  background: #dcecff;
+}
+#roster button.primary,
+#roster #pager [aria-current] {
+  background: var(--blue);
+  color: white;
+}
+#roster button.primary:hover {
+  background: #115698;
+}
+#roster button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+#roster #states {
+  margin: 20px 0 14px;
+}
+#roster #states button,
+#roster :is(#csv, #refresh) {
+  background: white;
+}
+#roster #states button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #354b63;
+  padding: 9px 14px;
+}
+#roster #states span {
+  font-size: 13px;
+  color: #4d647c;
+  background: #eff3f8;
+  border-radius: 7px;
+  padding: 2px 7px;
+  font-variant-numeric: tabular-nums;
+}
+#roster #states [aria-pressed="true"] {
+  color: white;
+  background: var(--blue);
+}
+#roster #states [aria-pressed="true"] span {
+  background: #ffffff30;
+  color: white;
+}
+#roster #states button:hover:not([aria-pressed="true"]),
+#roster :is(#csv, #refresh):hover {
+  background: #f3f8ff;
+}
+.g-panel {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+#roster .filters {
+  justify-content: flex-start;
+  padding: 14px;
+}
+#roster #query {
+  background: #f2f5f9;
+  flex: 1 1 280px;
+  max-width: 500px;
+  border: 1px solid transparent;
+  min-height: 42px;
+}
+#roster #reset {
+  background: none;
+}
+#feedback {
+  margin-left: auto;
+  color: #21704d;
+  font-size: 13px;
+}
+#roster .bad,
+#roster #failure {
+  color: #b52936;
+}
+#selectors,
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 12px;
+}
+#selectors {
+  padding: 0 14px 16px;
+}
+#roster label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: #465f7a;
+  font-weight: 600;
+  min-width: 0;
+}
+#roster label :is(input, select, textarea) {
+  width: 100%;
+}
+.g-scroll {
+  overflow: auto;
+  max-height: calc(100dvh - 365px);
+  min-height: min(260px, 48vh);
+  border-block: 1px solid var(--line);
+  scroll-padding-top: 50px;
+}
+#roster #grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 1080px;
+}
+#grid thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+#roster #grid th {
+  background: #f6f8fb;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0;
+  text-transform: none;
+}
+#grid th:first-child {
+  width: 20%;
+}
+#grid th:nth-child(6) {
+  width: 164px;
+}
+#grid th:nth-child(7) {
+  width: 15%;
+}
+#grid th:last-child {
+  width: 108px;
+}
+#roster #grid th button {
+  background: none;
+  color: #556b83;
+  text-align: left;
+  font-size: 12px;
+  width: 100%;
+  border-radius: 0;
+}
+#grid th[aria-sort="ascending"] button:after {
+  content: " ↑";
+}
+#grid th[aria-sort="descending"] button:after {
+  content: " ↓";
+}
+#roster #grid tr {
+  background: #fff;
+}
+#roster #grid tr:hover {
+  background: #f7fbff;
+}
+#roster #grid td {
+  vertical-align: middle;
+  padding: 8px 5px;
+  border: 0;
+  border-bottom: 1px solid #edf0f4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#roster #grid td button {
+  font-size: 13px;
+  padding: 7px 9px;
+  min-height: 34px;
+}
+#roster #grid :is(.cell, .guest-name) {
+  display: block;
+  text-align: left;
+  width: 100%;
+  color: #253b54;
+  background: transparent;
+  font-weight: 450;
+  padding: 6px 7px;
+}
+#roster #grid .cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#roster #grid .muted {
+  color: #57759a;
+}
+#roster #grid .guest-name {
+  font-size: 14px;
+  font-weight: 650;
+  color: #165fae;
+}
+#roster #grid small {
+  display: block;
+  color: #5b728b;
+  padding: 0 7px 4px;
+}
+#roster #grid :is(.cell, .guest-name):hover {
+  background: #e9f3ff;
+}
+#roster select.state {
+  width: 100%;
+  font-size: 13px;
+  min-height: 36px;
+  padding: 6px 8px;
+  border-color: transparent;
+  background: #eff3f8;
+  color: #405978;
+  font-weight: 600;
+}
+#roster select.state[data-state="visited"] {
+  background: #def5eb;
+  color: #176d49;
+}
+#roster select.state[data-state="registered"] {
+  background: #e7f0ff;
+  color: #175da8;
+}
+#roster select.state[data-state="invited"] {
+  background: #f1ebff;
+  color: #69449c;
+}
+#roster select.state[data-state="cancelled"],
+#roster #remove {
+  background: #fff0f0;
+  color: #ad2836;
+}
+#roster #grid textarea {
+  width: 100%;
+  min-height: 74px;
+  resize: vertical;
+}
+#roster .empty {
+  text-align: center;
+  padding: 36px !important;
+  color: var(--muted);
+}
+.g-foot {
+  padding: 12px 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+#roster .g-foot label {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+#roster #pager button {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 6px;
+  font-size: 13px;
+}
+#roster #editor {
+  width: min(520px, 100vw);
+  height: 100dvh;
+  max-width: 100vw;
+  max-height: 100dvh;
+  inset: 0 0 0 auto;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: white;
+  color: #20344d;
+  box-shadow: -8px 0 35px #162a481f;
+}
+#editor::backdrop {
+  background: #122e4e66;
+}
+#card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+}
+#card > .g-line,
+.sheet-footer {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.sheet-body {
+  flex: 1;
+  overflow: auto;
+  padding: 20px;
+  overscroll-behavior: contain;
+}
+#roster .field-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#roster #event-fields {
+  grid-template-columns: 1fr;
+}
+#roster #scope-hint {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+#roster #profile {
+  display: inline-block;
+  margin: 20px 0;
+}
+#roster #lookup-person {
+  margin-bottom: 16px;
+}
+#matches {
+  max-height: 180px;
+  overflow: auto;
+}
+#roster #matches button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin-top: 4px;
+}
+#roster #distinct {
+  display: flex;
+  align-items: center;
+  margin-top: 16px;
+}
+#roster #distinct input {
+  width: 18px;
+  min-height: 18px;
+}
+.sheet-footer {
+  border-top: 1px solid var(--line);
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+.sheet-footer .g-actions {
+  justify-content: flex-end;
+}
+#roster #remove {
+  margin-right: auto;
+}
+#failure:not(:empty) {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+@media (max-width: 950px) {
+  #roster #grid,
+  #roster #grid tbody {
+    display: block;
+    min-width: 0;
+  }
+  #roster #grid thead {
+    display: block;
+    background: #f6f8fb;
+    overflow: auto;
+  }
+  #roster #grid thead tr {
+    display: flex;
+    width: max-content;
+  }
+  #roster #grid th {
+    width: auto;
+    white-space: nowrap;
+  }
+  #roster #grid tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px 10px;
+    padding: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  #roster #grid tbody td {
+    display: block;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+  }
+  #roster #grid .c-last_name,
+  #roster #grid .c-comment,
+  #roster #grid .empty {
+    grid-column: 1/-1;
+  }
+  #roster
+    #grid
+    :is(.c-company, .c-category, .c-type_guest, .c-producer):before {
+    content: attr(data-label);
+    font-size: 12px;
+    color: #5d7188;
+    padding: 0 7px;
+  }
+  #roster #grid .c-edit {
+    grid-column: 2;
+    grid-row: 4;
+  }
+  #roster #grid .c-edit button {
+    width: 100%;
+  }
+  #roster #grid .c-action_type {
+    grid-row: 4;
+  }
+  .g-scroll {
+    max-height: none;
+    overflow: visible;
+  }
+  #roster #states {
+    flex-wrap: nowrap;
+    overflow: auto;
+    padding-bottom: 4px;
+  }
+  #roster #states button {
+    white-space: nowrap;
+  }
+  #roster .filters {
+    padding: 10px;
+  }
+  #roster #query {
+    max-width: none;
+  }
+  #roster .g-foot {
+    gap: 14px;
+  }
+  #roster #pager {
+    gap: 4px;
+  }
+}
+@media (max-width: 560px) {
+  #roster h1 {
+    font-size: 25px;
+  }
+  #roster .g-actions {
+    gap: 5px;
+  }
+  #roster .g-actions button {
+    font-size: 12px;
+    padding: 9px;
+  }
+  #roster #query {
+    font-size: 14px;
+    flex-basis: 100%;
+  }
+  #roster #states {
+    margin-top: 12px;
+  }
+  #roster .field-grid {
+    grid-template-columns: 1fr;
+  }
+  #roster .sheet-body,
+  #card > .g-line,
+  #roster .sheet-footer {
+    padding: 14px;
+  }
+  #roster .sheet-body input,
+  #roster .sheet-body select,
+  #roster textarea {
+    font-size: 16px;
+  }
+  #roster .g-foot label {
+    font-size: 12px;
+  }
+  #roster #pager button {
+    min-width: 32px;
+  }
+}

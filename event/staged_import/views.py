@@ -550,6 +550,7 @@ def staged_contact_upload_view(request):
                 f'требуют подтверждения: {summary["confirm_count"]}. '
                 f'Ошибок: {summary["error_rows"]}, предупреждений: {summary["warning_rows"]}. '
                 f'Будет зарегистрировано на мероприятия: {summary["will_register_count"]}.',
+                extra_tags="upload-summary",
             )
             if reflowed_count:
                 messages.info(

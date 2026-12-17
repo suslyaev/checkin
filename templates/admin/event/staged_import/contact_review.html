@@ -361,6 +361,7 @@
       <div id="staged-import-loading-text">Загружаем таблицу ({{ summary.total }} строк)…</div>
     </div>
   </div>
+  {% block import_overview %}
   <ol class="staged-import-steps">
     <li>1. Загрузка файла</li>
     <li class="active">2. Проверка и правка</li>
@@ -385,6 +386,7 @@
     {% endif %}
   </div>
 
+  {% endblock %}
   <form method="post" id="staged-import-form">
     {% csrf_token %}
     {# Enter в любом поле таблицы — «Применить правки», а не массовое действие ниже. #}
@@ -403,8 +405,8 @@
               <li>
                 <label>
                   <input type="checkbox" name="confirm_ref_{{ panel.field }}" value="{{ item.value }}" {% if item.confirmed %}checked{% endif %}>
-                  «{{ item.value }}» — <span class="row-numbers">строки: {% for n in item.row_numbers %}{{ n }}{% if not forloop.last %}, {% endif %}{% endfor %}</span>
-                </label>
+                  «{{ item.value }}»
+                </label> — {% include "admin/event/staged_import/row_numbers.html" %}
               </li>
             {% endfor %}
           </ul>
@@ -418,7 +420,7 @@
         <ul>
           {% for item in unresolved_producers %}
             <li>
-              «{{ item.value }}» — <span class="row-numbers">строки: {% for n in item.row_numbers %}{{ n }}{% if not forloop.last %}, {% endif %}{% endfor %}</span>
+              «{{ item.value }}» — {% include "admin/event/staged_import/row_numbers.html" %}
               {% if can_create_producers %}
                 <div class="producer-create" data-producer-create>
                   <input type="text" name="new_producer_{{ forloop.counter0 }}_last_name" value="{{ item.last_name }}" placeholder="Фамилия">

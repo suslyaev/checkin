@@ -1,0 +1,6 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ title }} · Attendly Studio{% endblock %}
+{% block responsive %}{{ block.super }}{% include 'resources.html' %}{% endblock %}
+{% block header %}{% include 'bar.html' %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block nav-breadcrumbs %}{% if not cl %}{{ block.super }}{% endif %}{% endblock %}
